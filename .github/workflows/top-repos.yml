@@ -1,0 +1,94 @@
+name: Update Top Starred Repos
+
+on:
+  schedule:
+    # Runs daily at 00:10 Asia/Dhaka (18:10 UTC, offset 10m from profile-3d.yml)
+    - cron: "10 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-top-repos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update top 2 starred repos in README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          username = os.environ["USERNAME"]
+          token = os.environ.get("GH_TOKEN", "")
+          url = f"https://api.github.com/users/{username}/repos?per_page=100&type=owner"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "top-repos-readme-updater",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(url, headers=headers)
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              repos = json.loads(resp.read().decode("utf-8"))
+
+          # Sort all public owned repos (including forks like OP_KSUN_FS) by stars descending
+          public_repos = [r for r in repos if not r.get("private")]
+          public_repos.sort(key=lambda r: (-r.get("stargazers_count", 0), r.get("name", "").lower()))
+          top2 = public_repos[:2]
+          if len(top2) < 2:
+              raise SystemExit(f"Expected at least 2 public repos, found {len(top2)}")
+
+          cards = [
+              f'  <a href="{r["html_url"]}">\n'
+              f'    <img src="https://github-readme-stats-fast.vercel.app/api/pin/?username={username}&repo={r["name"]}&theme=radical&cache_seconds=1800" alt="{r["name"]} Repo" width="48%" />\n'
+              f'  </a>'
+              for r in top2
+          ]
+          new_block = '<div align="center">\n' + "\n".join(cards) + "\n</div>"
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          start_marker = "<!--START_SECTION:top_repos-->"
+          end_marker = "<!--END_SECTION:top_repos-->"
+          s_idx = content.find(start_marker)
+          e_idx = content.find(end_marker)
+          if s_idx == -1 or e_idx == -1 or e_idx <= s_idx:
+              raise SystemExit("top_repos markers not found in README.md")
+
+          updated = (
+              content[: s_idx + len(start_marker)]
+              + "\n"
+              + new_block
+              + "\n"
+              + content[e_idx:]
+          )
+
+          if updated != content:
+              with open("README.md", "w", encoding="utf-8") as f:
+                  f.write(updated)
+              print(f"Updated top repos: {[r['name'] for r in top2]}")
+          else:
+              print(f"Top repos unchanged: {[r['name'] for r in top2]}")
+          PY
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update top 2 most-starred repos"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
