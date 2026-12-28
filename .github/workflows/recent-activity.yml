@@ -2,8 +2,8 @@ name: Update Recent Activity
 
 on:
   schedule:
-    # Runs every 30 minutes
-    - cron: "*/30 * * * *"
+    # Runs every 30 minutes (offset by 5m to avoid colliding with top-of-hour workflows)
+    - cron: "5,35 * * * *"
   workflow_dispatch:
 
 permissions:
