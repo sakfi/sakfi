@@ -121,12 +121,11 @@
 <!--START_SECTION:waka-->
 
 ```txt
-Total Time: 7 hrs 29 mins
+Total Time: 7 hrs 31 mins
 
-Other      5 hrs 45 mins         ███████████████████▒░░░░░   76.80 %
-Markdown   1 hr 9 mins           ████░░░░░░░░░░░░░░░░░░░░░   15.54 %
-JSON       23 mins               █▒░░░░░░░░░░░░░░░░░░░░░░░   05.14 %
-Dart       11 mins               ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.50 %
+Other      4 hrs 46 mins         ████████████████░░░░░░░░░   63.44 %
+Markdown   2 hrs 21 mins         ████████░░░░░░░░░░░░░░░░░   31.42 %
+JSON       23 mins               █▒░░░░░░░░░░░░░░░░░░░░░░░   05.12 %
 TOML       0 secs                ░░░░░░░░░░░░░░░░░░░░░░░░░   00.02 %
 ```
 
