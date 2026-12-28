@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=Hi%20there,%20I'm%20Sakfi!&fontSize=50&fontAlignY=35&animation=twinkling&desc=Code.%20Coffee.%20Commit.%20Repeat.&descAlignY=55&descAlign=50" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=Hi%20there,%20I'm%20Sakfi!&fontSize=50&fontAlignY=35&animation=twinkling&desc=Code.%20Coffee.%20Commit.%20Repeat.&descAlignY=55&descAlign=50" alt="Sakfi Header" />
 </div>
 
 <div align="center">
@@ -32,6 +32,10 @@
 
 ### 💻 Tech Stack
 
+<details open>
+<summary><b>⚡ Click to expand / collapse Tech Stack</b></summary>
+<br>
+
 **Frontend & Design**<br>
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) 
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) 
@@ -59,6 +63,8 @@
 ![Jellyfin](https://img.shields.io/badge/jellyfin-%23000B25.svg?style=for-the-badge&logo=Jellyfin&logoColor=00A4DC) 
 ![TOR](https://img.shields.io/badge/tor-%237E4798.svg?style=for-the-badge&logo=tor-project&logoColor=white) 
 
+</details>
+
 <div align="center">
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
@@ -67,10 +73,7 @@
 
 <div align="center">
   <img src="https://github-readme-stats-fast.vercel.app/api?username=sakfi&theme=radical&hide_border=false&include_all_commits=true&count_private=true&cache_seconds=1800" alt="Sakfi's GitHub stats" width="48%" />
-
-  <br>
-  
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=sakfi&theme=dark&hide_border=false&border_radius=4.5&locale=en&timezone=&short_numbers=false&date_format=&mode=daily&exclude_days=&sections=total%2Ccurrent%2Clongest&card_width=495&card_height=195&type=svg&background-type=solid&properties=background" alt="Sakfi's Streak" width="48%" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=sakfi&theme=dark&hide_border=false&border_radius=4.5&locale=en&timezone=Asia%2FDhaka&short_numbers=false&mode=daily&sections=total%2Ccurrent%2Clongest&card_width=495&card_height=195&type=svg&background-type=solid" alt="Sakfi's Streak" width="48%" />
 </div>
 <br>
 <div align="center">
@@ -96,6 +99,13 @@
     <img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=sakfi&repo=SakFi-Vercel&theme=radical&cache_seconds=1800" alt="SakFi-Vercel Repo" width="48%" />
   </a>
 </div>
+
+### 🚀 Featured Builds
+
+| Project | Description | Live Status | Latest / Links |
+| :--- | :--- | :--- | :--- |
+| [**OP_KSUN_FS**](https://github.com/sakfi/OP_KSUN_FS) | Automated CI/CD suite for OnePlus LKM kernels on OOS 14–16 | [![Build & Release](https://github.com/sakfi/OP_KSUN_FS/actions/workflows/build-kernel-release.yml/badge.svg)](https://github.com/sakfi/OP_KSUN_FS/actions/workflows/build-kernel-release.yml) | [![Latest Release](https://img.shields.io/github/v/release/sakfi/OP_KSUN_FS?color=00F0FF&label=release&style=flat-square)](https://github.com/sakfi/OP_KSUN_FS/releases/latest) |
+| [**SakFi-Vercel**](https://github.com/sakfi/SakFi-Vercel) | Vercel CD deployment setup | [![Generate Sitemap](https://github.com/sakfi/SakFi-Vercel/actions/workflows/generate-sitemap.yml/badge.svg)](https://github.com/sakfi/SakFi-Vercel/actions/workflows/generate-sitemap.yml) | [![Last Commit](https://img.shields.io/github/last-commit/sakfi/SakFi-Vercel?color=00FF99&style=flat-square)](https://github.com/sakfi/SakFi-Vercel) |
 
 <div align="center">
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
@@ -135,14 +145,65 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
   <i>☝️ This snake is eating my contributions to grow!</i>
 </div>
 
+<br>
+
+<details open>
+<summary><b>🧊 3D Contribution Graph (Night Rainbow)</b></summary>
+<br>
+<div align="center">
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="Sakfi's 3D Contribution Graph" width="100%" />
+</div>
+</details>
+
 <div align="center">
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-###  ✍️ Random Dev Quote
+### ⚡ Recent Activity
+
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
+
+<div align="center">
+  <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
+</div>
+
+### ✍️ Random Dev Quote
 <div align="center">
   <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" alt="Quote" />
 </div>
+
+<br>
+
+<details>
+<summary><b>🥚 Developer Easter Egg (Click if you dare)</b></summary>
+<br>
+
+> *"It works on my machine!"* — Then we shall ship your machine.
+>
+> **Random Fact:** The word "bug" in software engineering was popularized in 1947 when Grace Hopper's team found an actual moth stuck in a relay of the Harvard Mark II computer. Now I just call mine "undocumented features."
+
+</details>
+
+<div align="center">
+  <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
+</div>
+
+### 📝 Guestbook
+
+<div align="center">
+  <a href="https://github.com/sakfi/sakfi/issues/new?template=guestbook.md&title=Guestbook%3A+Hi+Sakfi%21&labels=guestbook">
+    <img src="https://img.shields.io/badge/Sign%20my%20Guestbook-Say%20Hi!-00F0FF?style=for-the-badge&logo=github&logoColor=black" alt="Sign my Guestbook" />
+  </a>
+</div>
+
+<br>
+
+<!--START_SECTION:guestbook-->
+| Visitor | Message | Date |
+| :--- | :--- | :--- |
+| _Be the first to sign!_ | Click **Sign my Guestbook** above to leave a note. | — |
+<!--END_SECTION:guestbook-->
 
 <br>
 

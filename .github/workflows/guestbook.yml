@@ -1,0 +1,84 @@
+name: Update Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sign-guestbook:
+    if: contains(github.event.issue.labels.*.name, 'guestbook')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Append guestbook entry to README
+        env:
+          GUEST_USER: ${{ github.event.issue.user.login }}
+          GUEST_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from datetime import datetime, timezone
+
+          user = os.environ["GUEST_USER"].strip()
+          raw_body = os.environ.get("GUEST_BODY", "")
+          # Strip HTML comments and normalize whitespace
+          cleaned = re.sub(r"<!--.*?-->", "", raw_body, flags=re.S).strip()
+          cleaned = " ".join(cleaned.splitlines()).strip()
+          cleaned = cleaned.replace("|", "\\|")
+          if not cleaned:
+              cleaned = "Stopped by and said hi! 👋"
+          if len(cleaned) > 200:
+              cleaned = cleaned[:197] + "..."
+
+          date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          entry_line = f"| [@{user}](https://github.com/{user}) | {cleaned} | {date_str} |"
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          start_marker = "<!--START_SECTION:guestbook-->"
+          end_marker = "<!--END_SECTION:guestbook-->"
+          s_idx = content.find(start_marker)
+          e_idx = content.find(end_marker)
+          if s_idx == -1 or e_idx == -1 or e_idx <= s_idx:
+              raise SystemExit("Guestbook markers not found in README.md")
+
+          section = content[s_idx + len(start_marker):e_idx]
+          # Replace placeholder row if present
+          section = re.sub(r"\n\| _Be the first to sign!_.*\n?", "\n", section)
+
+          new_section = section.rstrip() + "\n" + entry_line + "\n"
+          updated = content[:s_idx + len(start_marker)] + new_section + "\n" + content[e_idx:]
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(updated)
+          PY
+
+      - name: Commit and push updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No guestbook changes to commit."
+            exit 0
+          fi
+          git commit -m "docs: add guestbook entry from #${{ github.event.issue.number }}"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Thank visitor and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GUEST_USER: ${{ github.event.issue.user.login }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Thanks for signing my guestbook, @${GUEST_USER}! 🎉 Your message has been added to my profile README."
+          gh issue close "$ISSUE_NUMBER" --reason completed
