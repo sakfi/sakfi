@@ -15,11 +15,160 @@ jobs:
     name: Update README with recent GitHub activity
     steps:
       - uses: actions/checkout@v4
-      - uses: jamesgeorge007/github-activity-readme@v0.5.0
+
+      - name: Fetch and format recent activity
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          GH_USERNAME: ${{ github.repository_owner }}
-          MAX_LINES: 5
-          TARGET_FILE: README.md
-          COMMIT_MSG: "chore: update recent GitHub activity"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          MAX_LINES: "5"
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          username = os.environ["USERNAME"]
+          token = os.environ.get("GH_TOKEN", "")
+          max_lines = int(os.environ.get("MAX_LINES", "5"))
+          self_repo = f"{username}/{username}".lower()
+
+          url = f"https://api.github.com/users/{username}/events/public?per_page=30"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "recent-activity-readme-updater",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(url, headers=headers)
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              events = json.loads(resp.read().decode("utf-8"))
+
+          lines = []
+          seen_keys = set()
+
+          for ev in events:
+              etype = ev.get("type")
+              repo = ev.get("repo", {}).get("name", "")
+              if not repo:
+                  continue
+              # Skip noisy automated profile repo updates
+              if repo.lower() == self_repo and etype == "PushEvent":
+                  continue
+
+              payload = ev.get("payload") or {}
+              repo_url = f"https://github.com/{repo}"
+              line = None
+              dedup_key = None
+
+              if etype == "PushEvent":
+                  commits = payload.get("commits") or []
+                  count = payload.get("size") or len(commits) or 1
+                  ref = (payload.get("ref") or "").replace("refs/heads/", "")
+                  head = payload.get("head") or ""
+                  if head:
+                      link = f"[{repo}]({repo_url}/commit/{head})"
+                  else:
+                      link = f"[{repo}]({repo_url})"
+                  branch_note = f" on `{ref}`" if ref else ""
+                  noun = "commit" if count == 1 else "commits"
+                  line = f"🔨 Pushed {count} {noun} to {link}{branch_note}"
+                  dedup_key = f"push:{repo}"
+
+              elif etype == "PullRequestEvent":
+                  action = payload.get("action", "")
+                  pr = payload.get("pull_request") or {}
+                  num = pr.get("number") or payload.get("number")
+                  pr_url = pr.get("html_url") or f"{repo_url}/pull/{num}"
+                  if action == "closed" and pr.get("merged"):
+                      line = f"🎉 Merged PR [#{num}]({pr_url}) in [{repo}]({repo_url})"
+                  elif action in ("opened", "reopened", "closed"):
+                      emoji = {"opened": "💪", "reopened": "ℹ️", "closed": "❌"}[action]
+                      line = f"{emoji} {action.capitalize()} PR [#{num}]({pr_url}) in [{repo}]({repo_url})"
+                  dedup_key = f"pr:{repo}:{num}:{action}"
+
+              elif etype == "ReleaseEvent":
+                  action = payload.get("action", "")
+                  rel = payload.get("release") or {}
+                  tag = rel.get("tag_name") or rel.get("name") or "release"
+                  rel_url = rel.get("html_url") or f"{repo_url}/releases"
+                  if action == "published":
+                      line = f"🚀 Released [{tag}]({rel_url}) in [{repo}]({repo_url})"
+                  dedup_key = f"rel:{repo}:{tag}"
+
+              elif etype == "CreateEvent":
+                  ref_type = payload.get("ref_type", "")
+                  ref = payload.get("ref") or ""
+                  if ref_type == "repository":
+                      line = f"✨ Created repository [{repo}]({repo_url})"
+                      dedup_key = f"create:repo:{repo}"
+                  elif ref_type == "tag":
+                      line = f"🏷️ Created tag `{ref}` in [{repo}]({repo_url})"
+                      dedup_key = f"create:tag:{repo}:{ref}"
+
+              elif etype == "IssuesEvent":
+                  action = payload.get("action", "")
+                  issue = payload.get("issue") or {}
+                  num = issue.get("number")
+                  i_url = issue.get("html_url") or f"{repo_url}/issues/{num}"
+                  if action in ("opened", "closed", "reopened"):
+                      emoji = {"opened": "🐛", "closed": "✅", "reopened": "🔄"}[action]
+                      line = f"{emoji} {action.capitalize()} issue [#{num}]({i_url}) in [{repo}]({repo_url})"
+                  dedup_key = f"issue:{repo}:{num}:{action}"
+
+              elif etype == "IssueCommentEvent":
+                  issue = payload.get("issue") or {}
+                  num = issue.get("number")
+                  c_url = (payload.get("comment") or {}).get("html_url") or f"{repo_url}/issues/{num}"
+                  line = f"💬 Commented on [#{num}]({c_url}) in [{repo}]({repo_url})"
+                  dedup_key = f"comment:{repo}:{num}"
+
+              if line and dedup_key not in seen_keys:
+                  seen_keys.add(dedup_key)
+                  lines.append(f"{len(lines) + 1}. {line}")
+                  if len(lines) >= max_lines:
+                      break
+
+          if not lines:
+              print("No qualifying public events found; leaving README unchanged.")
+              raise SystemExit(0)
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          start_marker = "<!--START_SECTION:activity-->"
+          end_marker = "<!--END_SECTION:activity-->"
+          s_idx = content.find(start_marker)
+          e_idx = content.find(end_marker)
+          if s_idx == -1 or e_idx == -1 or e_idx <= s_idx:
+              raise SystemExit("activity markers not found in README.md")
+
+          new_block = "\n".join(lines)
+          updated = (
+              content[: s_idx + len(start_marker)]
+              + "\n"
+              + new_block
+              + "\n"
+              + content[e_idx:]
+          )
+
+          if updated != content:
+              with open("README.md", "w", encoding="utf-8") as f:
+                  f.write(updated)
+              print("Updated README.md with:\n" + new_block)
+          else:
+              print("Activity section already up to date.")
+          PY
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update recent GitHub activity"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
