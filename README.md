@@ -106,13 +106,13 @@
 <!--START_SECTION:waka-->
 
 ```txt
-Total Time: 58 mins
+Total Time: 1 hr 44 mins
 
-Python        30 mins               █████████████░░░░░░░░░░░░   52.35 %
-mIRC Script   12 mins               █████▒░░░░░░░░░░░░░░░░░░░   20.74 %
-Markdown      11 mins               █████░░░░░░░░░░░░░░░░░░░░   19.39 %
-JSON          2 mins                █░░░░░░░░░░░░░░░░░░░░░░░░   03.58 %
-JavaScript    1 min                 ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.88 %
+Other      5 hrs 45 mins         ███████████████████▒░░░░░   76.80 %
+Markdown   1 hr 9 mins           ████░░░░░░░░░░░░░░░░░░░░░   15.54 %
+JSON       23 mins               █▒░░░░░░░░░░░░░░░░░░░░░░░   05.14 %
+Dart       11 mins               ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.50 %
+TOML       0 secs                ░░░░░░░░░░░░░░░░░░░░░░░░░   00.02 %
 ```
 
 <!--END_SECTION:waka-->
