@@ -33,7 +33,7 @@
 ### 💻 Tech Stack
 
 <details open>
-<summary><b>⚡ Click to expand / collapse Tech Stack</b></summary>
+<summary><img src="./profile/btn-tech-stack.svg" alt="Toggle Tech Stack" width="340" height="44" /></summary>
 <br>
 
 **Frontend & Design**<br>
@@ -151,7 +151,7 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
 <br>
 
 <details open>
-<summary><b>🧊 3D Contribution Graph (Night Rainbow)</b></summary>
+<summary><img src="./profile/btn-3d-graph.svg" alt="Toggle 3D Contribution Graph" width="340" height="44" /></summary>
 <br>
 <div align="center">
   <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="Sakfi's 3D Contribution Graph" width="100%" />
@@ -183,7 +183,7 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
 <br>
 
 <details>
-<summary><b>🥚 Developer Easter Egg (Click if you dare)</b></summary>
+<summary><img src="./profile/btn-easter-egg.svg" alt="Developer Easter Egg" width="340" height="44" /></summary>
 <br>
 
 > *"It works on my machine!"* — Then we shall ship your machine.
