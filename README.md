@@ -18,7 +18,7 @@
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### 💫 About Me
+<p align="left"><img src="./profile/header-about.svg" alt="About Me" width="420" height="44" /></p>
 
 - 🔭 **$\color{#00F0FF}{\textsf{Currently working on:}}$** Converting an unhealthy amount of caffeine into somewhat functional code.
 - 🌱 **$\color{#00F0FF}{\textsf{Always learning:}}$** New, creative, and completely unexpected ways to accidentally break production.
@@ -30,10 +30,10 @@
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### 💻 Tech Stack
+<p align="left"><img src="./profile/header-tech-stack.svg" alt="Tech Stack" width="420" height="44" /></p>
 
 <details open>
-<summary><img src="./profile/btn-tech-stack.svg" alt="Toggle Tech Stack" width="340" height="44" /></summary>
+<summary><code>expand / collapse</code></summary>
 <br>
 
 **Frontend & Design**<br>
@@ -69,7 +69,7 @@
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### 📊 GitHub Stats
+<p align="left"><img src="./profile/header-github-stats.svg" alt="GitHub Stats" width="420" height="44" /></p>
 
 <div align="center">
   <img src="https://github-readme-stats-fast.vercel.app/api?username=sakfi&theme=radical&hide_border=false&include_all_commits=true&count_private=true&cache_seconds=1800" alt="Sakfi's GitHub stats" width="48%" />
@@ -84,7 +84,7 @@
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### 🏆 Trophies & Top Repos
+<p align="left"><img src="./profile/header-trophies.svg" alt="Trophies & Top Repos" width="420" height="44" /></p>
 
 <div align="center">
   <img src="https://github-profile-trophy-gules.vercel.app/?username=sakfi&theme=radical&no-frame=false&no-bg=true&margin-w=4" alt="Trophies" />
@@ -102,7 +102,7 @@
 </div>
 <!--END_SECTION:top_repos-->
 
-### 🚀 Featured Projects
+<p align="left"><img src="./profile/header-featured-projects.svg" alt="Featured Projects" width="420" height="44" /></p>
 
 | Project | Description | Language | Status / Release | Stars |
 | :--- | :--- | :---: | :---: | :---: |
@@ -116,7 +116,7 @@
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### ⏳ Hours Coded (Last 7 Days)
+<p align="left"><img src="./profile/header-wakatime.svg" alt="Hours Coded (Last 7 Days)" width="420" height="44" /></p>
 
 <!--START_SECTION:waka-->
 
@@ -136,7 +136,7 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### 📈 Contribution History
+<p align="left"><img src="./profile/header-contrib-history.svg" alt="Contribution History" width="420" height="44" /></p>
 
 <br>
 
@@ -152,8 +152,10 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
 
 <br>
 
+<p align="left"><img src="./profile/header-3d-contrib.svg" alt="3D Contribution Graph" width="420" height="44" /></p>
+
 <details open>
-<summary><img src="./profile/btn-3d-graph.svg" alt="Toggle 3D Contribution Graph" width="340" height="44" /></summary>
+<summary><code>expand / collapse</code></summary>
 <br>
 <div align="center">
   <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="Sakfi's 3D Contribution Graph" width="100%" />
@@ -164,7 +166,7 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### ⚡ Recent Activity
+<p align="left"><img src="./profile/header-recent-activity.svg" alt="Recent Activity" width="420" height="44" /></p>
 
 <!--START_SECTION:activity-->
 1. 🔨 Pushed 1 commit to [sakfi/DarkVoid](https://github.com/sakfi/DarkVoid/commit/9824833f260ab6c86f3aafff13a6f1d2813bc0fd) on `main`
@@ -177,15 +179,17 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### ✍️ Random Dev Quote
+<p align="left"><img src="./profile/header-quote.svg" alt="Random Dev Quote" width="420" height="44" /></p>
 <div align="center">
   <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" alt="Quote" />
 </div>
 
 <br>
 
+<p align="left"><img src="./profile/header-easter-egg.svg" alt="Developer Easter Egg" width="420" height="44" /></p>
+
 <details>
-<summary><img src="./profile/btn-easter-egg.svg" alt="Developer Easter Egg" width="340" height="44" /></summary>
+<summary><code>expand / collapse</code></summary>
 <br>
 
 > *"It works on my machine!"* — Then we shall ship your machine.
@@ -198,7 +202,7 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### 📝 Guestbook
+<p align="left"><img src="./profile/header-guestbook.svg" alt="Guestbook" width="420" height="44" /></p>
 
 <div align="center">
   <a href="https://github.com/sakfi/sakfi/issues/new?template=guestbook.md&title=Guestbook%3A+Hi+Sakfi%21&labels=guestbook">
@@ -220,7 +224,7 @@ TOML       0 secs                ░░░░░░░░░░░░░░░�
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-### 📫 Get In Touch
+<p align="left"><img src="./profile/header-contact.svg" alt="Get In Touch" width="420" height="44" /></p>
 
 <div align="center">
   <a href="mailto:ananno.sakib@gmail.com">
