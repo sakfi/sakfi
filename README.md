@@ -106,7 +106,7 @@
 <!--START_SECTION:waka-->
 
 ```txt
-Total Time: 1 hr 44 mins
+Total Time: 7 hrs 29 mins
 
 Other      5 hrs 45 mins         ███████████████████▒░░░░░   76.80 %
 Markdown   1 hr 9 mins           ████░░░░░░░░░░░░░░░░░░░░░   15.54 %
