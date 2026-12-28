@@ -84,7 +84,7 @@
   <img src="./profile/split.gif" alt="Divider" width="100%" height="4px" />
 </div>
 
-<p align="left"><img src="./profile/header-trophies.svg" alt="Trophies & Top Repos" width="420" height="44" /></p>
+<p align="left"><img src="./profile/header-trophies.svg?v=2" alt="Trophies &amp; Top Repos" width="420" height="44" /></p>
 
 <div align="center">
   <img src="https://github-profile-trophy-gules.vercel.app/?username=sakfi&theme=radical&no-frame=false&no-bg=true&margin-w=4" alt="Trophies" />
