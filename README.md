@@ -167,9 +167,11 @@ Text       5 mins                ▓░░░░░░░░░░░░░░�
 <p align="left"><img src="./profile/header-recent-activity.svg" alt="Recent Activity" width="420" height="44" /></p>
 
 <!--START_SECTION:activity-->
-1. 🔨 Pushed 1 commit to [sakfi/OP_KSUN_FS](https://github.com/sakfi/OP_KSUN_FS/commit/d781ee5ff0c47f623c5e31687ef14ac48456d4cf) on `Testing`
-2. 🔨 Pushed 1 commit to [sakfi/DarkVoid](https://github.com/sakfi/DarkVoid/commit/9824833f260ab6c86f3aafff13a6f1d2813bc0fd) on `main`
-3. 🔨 Pushed 1 commit to [sakfi/ViLLaiN-irc](https://github.com/sakfi/ViLLaiN-irc/commit/2b40efe55cd77fdf68e27e96548df7551eca1711) on `main`
+1. 💪 Opened PR [#78](https://github.com/sakfi/OP_KSUN_FS/pull/78) in [sakfi/OP_KSUN_FS](https://github.com/sakfi/OP_KSUN_FS)
+2. 🔨 Pushed 1 commit to [sakfi/TaskMan-Ultimate](https://github.com/sakfi/TaskMan-Ultimate/commit/e8b3d312b2bc5ef095660cccf22dafbcbc5849cd) on `main`
+3. 🔨 Pushed 1 commit to [sakfi/OP_KSUN_FS](https://github.com/sakfi/OP_KSUN_FS/commit/d781ee5ff0c47f623c5e31687ef14ac48456d4cf) on `Testing`
+4. 🔨 Pushed 1 commit to [sakfi/DarkVoid](https://github.com/sakfi/DarkVoid/commit/9824833f260ab6c86f3aafff13a6f1d2813bc0fd) on `main`
+5. 🔨 Pushed 1 commit to [sakfi/ViLLaiN-irc](https://github.com/sakfi/ViLLaiN-irc/commit/2b40efe55cd77fdf68e27e96548df7551eca1711) on `main`
 <!--END_SECTION:activity-->
 
 <div align="center">
