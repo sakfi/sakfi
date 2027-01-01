@@ -121,11 +121,11 @@
 <!--START_SECTION:waka-->
 
 ```txt
-Total Time: 3 hrs 46 mins
+Total Time: 5 hrs 25 mins
 
-Other      2 hrs 11 mins         ██████████████▒░░░░░░░░░░   58.00 %
-Markdown   1 hr 29 mins          ██████████░░░░░░░░░░░░░░░   39.68 %
-Text       5 mins                ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.32 %
+Markdown   4 hrs 11 mins         ███████████████████▒░░░░░   77.30 %
+Other      1 hr 8 mins           █████▒░░░░░░░░░░░░░░░░░░░   21.09 %
+Text       5 mins                ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.62 %
 ```
 
 <!--END_SECTION:waka-->
